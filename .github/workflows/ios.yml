@@ -1,0 +1,62 @@
+name: iOS
+on:
+  pull_request:
+  push:
+    branches: ['build/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: false
+jobs:
+  native:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci && npm run typecheck && npm test
+      - name: Select Xcode and boot iPhone
+        run: |
+          xcodebuild -version
+          xcrun simctl list devices available
+          python3 - <<'PY'
+          import json,os,subprocess
+          devices=json.loads(subprocess.check_output(['xcrun','simctl','list','devices','available','-j']))['devices']
+          candidates=[d for r,ds in devices.items() if 'iOS-' in r and int(r.split('iOS-')[-1].split('-')[0])>=26 for d in ds if 'Pro Max' in d['name']]
+          assert candidates,'iOS 26+ simulator required'
+          udid=candidates[-1]['udid']
+          with open(os.environ['GITHUB_ENV'],'a') as f: print('SIM='+udid,file=f)
+          subprocess.run(['xcrun','simctl','boot',udid],check=True)
+          PY
+      - name: Build the production configuration
+        run: |
+          npx expo prebuild -p ios --no-install
+          cd ios && pod install && cd ..
+          set -o pipefail
+          xcodebuild -workspace ios/CoffeeRollcall.xcworkspace -scheme CoffeeRollcall -configuration Release -destination "id=$SIM" -derivedDataPath /tmp/coffee-derived CODE_SIGNING_ALLOWED=NO build > /tmp/coffee-build.log 2>&1 || { tail -130 /tmp/coffee-build.log; exit 1; }
+      - name: Exercise alarms and capture store screenshots
+        run: |
+          xcrun simctl bootstatus "$SIM" -b
+          xcrun simctl status_bar "$SIM" override --time '9:41' --batteryState charged --batteryLevel 100
+          xcrun simctl install "$SIM" /tmp/coffee-derived/Build/Products/Release-iphonesimulator/CoffeeRollcall.app
+          xcrun simctl privacy "$SIM" grant camera com.forreallabs.coffeerollcall
+          cd scripts/native-qa
+          command -v xcodegen || brew install xcodegen
+          xcodegen generate
+          xcodebuild test -project CoffeeQA.xcodeproj -scheme Flow -destination "id=$SIM" -parallel-testing-enabled NO -resultBundlePath /tmp/coffee-qa.xcresult
+      - name: Export captures
+        if: always()
+        run: |
+          mkdir -p /tmp/coffee-evidence
+          if [ -d /tmp/coffee-qa.xcresult ]; then xcrun xcresulttool export attachments --path /tmp/coffee-qa.xcresult --output-path /tmp/coffee-evidence; fi
+          if [ -f /tmp/coffee-build.log ]; then cp /tmp/coffee-build.log /tmp/coffee-evidence/; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-evidence
+          path: /tmp/coffee-evidence/
