@@ -23,7 +23,13 @@ final class Flow: XCTestCase {
         app.terminate(); app.launch()
         XCTAssertTrue(app.switches.firstMatch.waitForExistence(timeout: 15))
         add.tap(); app.buttons["Voice"].tap(); app.swipeUp()
-        XCTAssertTrue(app.textViews["Wake-up message"].exists)
+        let voiceSave = app.buttons["Generate voice and save"]
+        XCTAssertTrue(voiceSave.waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertFalse(voiceSave.isEnabled)
+        XCTAssertTrue(app.staticTexts["Wake-up message"].exists)
+        let warrior = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Harry")).firstMatch
+        XCTAssertTrue(warrior.exists)
+        warrior.tap()
         shot("03-voices")
     }
 }
