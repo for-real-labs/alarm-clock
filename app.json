@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "Coffee Rollcall",
+    "slug": "alarm-clock",
+    "owner": "jjohnson5253",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "coffeerollcall",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "com.forreallabs.coffeerollcall",
+      "supportsTablet": false,
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSAlarmKitUsageDescription": "Coffee Rollcall rings at the time you choose, including on the Lock Screen.",
+        "NSCameraUsageDescription": "Take a fresh picture of your coffee to finish your morning alarm.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "26.0"
+          }
+        }
+      ],
+      "@react-native-community/datetimepicker",
+      "expo-asset",
+      "expo-font",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Take a fresh picture of your coffee to finish your morning alarm.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": false
+        }
+      ]
+    ],
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "7c357817-6418-45d3-8e23-67225a6300ed"
+      }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/7c357817-6418-45d3-8e23-67225a6300ed"
+    },
+    "android": {}
+  }
+}
