@@ -112,10 +112,12 @@ private struct Morning: Codable {
         if let prior { try? cancelIfScheduled(prior) }
         // The system ends the original alert when its action is tapped. Ring again if the check is abandoned.
         try await schedule(item, id: reminder, at: Date().addingTimeInterval(90), retry: true)
+        if read(id)?.reminder != reminder { try cancelIfScheduled(reminder) }
     }
     static func pending() throws -> Morning? {
         let saved = all().filter(\.enabled)
         if let item = saved.first(where: \.verificationPending) { return item }
+        guard AlarmManager.shared.authorizationState == .authorized else { return nil }
         let ringing = try AlarmManager.shared.alarms.filter { $0.state == .alerting }.map(\.id)
         return saved.first { ringing.contains($0.id) || $0.reminder.map(ringing.contains) == true }
     }
