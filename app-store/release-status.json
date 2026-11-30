@@ -1,0 +1,25 @@
+{
+  "build": "3",
+  "runtime": "880b0b66220b24f7fd4efac63cb023f03a9caf4f",
+  "commit": "427e3b68ade6cfc5c1eab2de58d81bfc366b76f4",
+  "sha256": "8c4b720d311b70de59fb5e625040f83d56e040b423e39f7203c19371d4aac3c5",
+  "easBuildId": "101c65ab-574a-47c0-a951-299ed344d154",
+  "appId": "6840880774",
+  "versionId": "a9ef2db6-6bff-4951-a308-aa8a7d9ed26b",
+  "appleBuildId": "92811732-ae52-46e2-83ba-617372fd04f9",
+  "easSubmissionId": "9913eb2b-2458-449a-b284-0a3bfa516b2b",
+  "reviewSubmissionId": "e58da77d-d0c4-4302-97e6-1f85b4a5291e",
+  "submittedDate": "2026-11-30T08:00:30.808Z",
+  "appStoreState": "WAITING_FOR_REVIEW",
+  "releaseType": "AFTER_APPROVAL",
+  "priceUSD": 0,
+  "availability": "174 storefronts. Mainland China excluded pending local filings.",
+  "internalTestFlight": "IN_BETA_TESTING",
+  "externalTestFlight": {
+    "buildNumber": "2",
+    "state": "WAITING_FOR_BETA_REVIEW",
+    "autoNotify": true
+  },
+  "screenshots": "Three native 1320 \u00d7 2868 captures from iPhone 17 Pro Max. Apple delivery complete.",
+  "verifiedAt": "2026-11-30T08:02:08Z"
+}

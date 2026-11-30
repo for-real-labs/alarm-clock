@@ -1,0 +1,6 @@
+{
+  "hero":"assets/coffee.jpg",
+  "tool":"Built-in ImageGen",
+  "prompt":"Create an original square, edge-to-edge editorial photograph for the hero of Coffee Rollcall, a minimalist iPhone alarm clock. A single ceramic ivory espresso cup with handle, dark coffee with a little caramel crema, and saucer on a deep ultramarine blue breakfast tabletop. Shot from directly overhead. The cup and saucer are slightly right of center, with long dynamic morning shadow to the bottom left and hard diagonal early sunlight. Art direction: modern European café, subtly grainy analog film, high contrast, spare composition, tactile matte materials. No letters, numbers, people, text, logos, or watermarks. The central horizontal strip should still show coffee and the handle if cropped to wide.",
+  "icon":"Original cup-and-clock mark rendered from assets/icon.svg to the opaque, 1024 × 1024 assets/icon.png."
+}
