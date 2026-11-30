@@ -1,0 +1,15 @@
+node_modules
+/.expo
+/dist
+/build
+/ios
+/android
+.git
+.github
+app-store
+docs
+.env*
+credentials.json
+*.p12
+*.mobileprovision
+*.p8

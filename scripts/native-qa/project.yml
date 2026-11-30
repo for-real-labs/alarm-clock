@@ -1,0 +1,30 @@
+name: CoffeeQA
+options:
+  deploymentTarget:
+    iOS: '26.0'
+targets:
+  Host:
+    type: application
+    platform: iOS
+    sources: [Host.swift]
+    settings:
+      GENERATE_INFOPLIST_FILE: YES
+      PRODUCT_BUNDLE_IDENTIFIER: com.forreallabs.coffeeqa
+  Flow:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Flow.swift]
+    settings:
+      GENERATE_INFOPLIST_FILE: YES
+      PRODUCT_BUNDLE_IDENTIFIER: com.forreallabs.coffeeqa.tests
+      TEST_TARGET_NAME: Host
+    dependencies:
+      - target: Host
+schemes:
+  Flow:
+    build:
+      targets:
+        Host: all
+        Flow: [test]
+    test:
+      targets: [Flow]

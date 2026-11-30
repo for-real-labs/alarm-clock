@@ -1,0 +1,9 @@
+{
+  "name":"Coffee Rollcall: Photo Alarm",
+  "subtitle":"Wake up with a coffee check",
+  "description":"Set an alarm for tomorrow or every day. When it rings, open Coffee Rollcall and take a fresh photo of your coffee. Your iPhone checks the picture right on the device.\n\nChoose the built-in chime or write a short wake-up message and pick an ElevenLabs voice to read it. Voice creation needs internet and is subject to availability. Once saved, your voice alarm works offline.\n\nFree to use, with no account or in-app purchases. Requires iOS 26 or later.",
+  "keywords":"clock,wakeup,morning,cup,coffee,photo,alarm,voice,chime,reminder,routine",
+  "supportUrl":"https://for-real-labs.github.io/alarm-clock/#support",
+  "privacyPolicyUrl":"https://for-real-labs.github.io/alarm-clock/#privacy",
+  "reviewNotes":"No sign-in required. On an iPhone running iOS 26 or newer, tap New alarm, select a time one or two minutes ahead, allow Camera and Alarms, and save. Lock the phone. When the system alert rings, use its action to open Coffee Rollcall. Photograph a real cup of coffee with the rim and drink visible. The app checks it with Apple Vision on device. To test AI speech, create an alarm, choose Voice, select a standard ElevenLabs voice, enter a short wake-up message and save. Generated speech is stored on device for offline playback. The app has no purchases or public content sharing."
+}
